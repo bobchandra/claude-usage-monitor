@@ -15,8 +15,10 @@ The dollar amounts are estimates from Claude. They can include usage covered by 
 | I use… | Can I track it? |
 | --- | --- |
 | **Claude Code in a terminal** | Yes. The setup prompt walks you through turning on usage reporting. |
-| **Claude Cowork on Team or Enterprise** | Yes. You’ll need someone who can change your organization’s Claude settings. |
-| **Regular chats on claude.ai** | There’s no direct connection for ordinary web chats. |
+| **Claude on the web or desktop in a Team or Enterprise workspace** | Yes, for sessions that send usage events, including supported chats in unified Claude. A workspace admin enables monitoring. |
+| **Claude on the web or desktop in a personal workspace** | This connection requires a Team or Enterprise workspace. If you use Claude Code in a terminal, follow the first row. |
+
+In unified Claude, start from the usual chat box. A conversation appears in the monitor when Claude sends usage events for it. For example, Anthropic documents monitoring for chats that Claude moves into a cloud session. [Anthropic’s monitoring guide](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry)
 
 ## Set up with one prompt
 
@@ -29,11 +31,12 @@ conversation by name and time range.
 Repository: https://github.com/bobchandra/claude-usage-monitor
 Exact setup commands: https://github.com/bobchandra/claude-usage-monitor/blob/main/docs/manual-setup.md
 
-1. Ask whether I use Claude Code in a terminal or Cowork on a Team or Enterprise
-   plan. If I only use regular claude.ai chats, explain the coverage limit and
-   stop before deploying anything. For Cowork, confirm that I can access the
-   organization's Monitoring settings and ask whether it already sends usage
-   data somewhere. Keep any existing collector in place.
+1. Ask whether I use Claude Code in a terminal or Claude on the web or desktop.
+   For web or desktop, ask whether I have a Team or Enterprise workspace and
+   access to its Monitoring settings. If I only use Claude on the web or
+   desktop in a personal workspace, explain the coverage limit and stop before
+   deploying. Ask whether the workspace already sends usage data somewhere
+   and keep any existing collector in place.
 2. If you have a terminal, check for Git, Node.js and a Cloudflare account
    session. Use a new folder and clone the repository. Follow the manual
    setup guide to install the Cloudflare CLI, create a fresh database, apply
@@ -44,15 +47,16 @@ Exact setup commands: https://github.com/bobchandra/claude-usage-monitor/blob/ma
    Keep them out of the chat, command output, and Git. Use the ignored private
    secrets file described in the guide, or ask me to enter values privately
    where needed. Check the Worker's /health page and open the dashboard.
-4. Connect the Claude product I actually use. For Cowork, guide me to
-   Organization settings → Data and privacy → Monitoring. Set my Worker’s
-   HTTPS URL as the destination, choose HTTP/JSON, and tell me where to enter
-   the Authorization header privately. Keep content capture off. For Claude
-   Code, use the telemetry environment variables in the guide for a fresh
-   terminal session and keep prompt and tool content logging off. Ask before
-   changing any existing organization-wide destination or persistent shell
-   configuration.
-5. Have me start a fresh session. Wait for the first usage events or show me
+4. For a Team or Enterprise workspace, guide me to Organization settings →
+   Data and privacy → Monitoring. Find the OpenTelemetry section for Cowork,
+   cloud sessions, and unified chat and Cowork. Set my Worker’s HTTPS URL as
+   the destination, choose HTTP/JSON, and tell me where to enter the
+   Authorization header privately. Keep content capture off. For Claude Code,
+   use the telemetry environment variables in the guide for a fresh terminal
+   session and keep prompt and tool content logging off. Ask before changing
+   an existing organization-wide destination or persistent shell configuration.
+5. Have me start a fresh chat or session in the Claude interface I normally use.
+   The monitor shows sessions that send usage events. Wait for the first events or show me
    how to check if you cannot see the dashboard. Help me give the session a
    readable name, then filter by that name and a time range. Finish by
    giving me my dashboard link and saying which steps you verified.

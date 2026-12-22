@@ -42,9 +42,9 @@ The dashboard password grants access to stored data. The ingestion token only au
 
 ## 2. Connect Claude
 
-### Cowork on Team or Enterprise
+### Claude on the web or desktop in a Team or Enterprise workspace
 
-Use a Claude organization admin account. In **Organization settings → Data and privacy → Monitoring**, choose the Cowork surfaces you use.
+Use a Claude organization admin account. Go to [Organization settings → Data and privacy](https://claude.ai/admin-settings/data-privacy-controls), then find **Monitoring**. Look for the OpenTelemetry section. It may be labeled **Cowork, Cowork in the cloud, and unified chat and Cowork**.
 
 | Field | Value |
 | --- | --- |
@@ -53,7 +53,9 @@ Use a Claude organization admin account. In **Organization settings → Data and
 | OTLP headers | `Authorization=Bearer YOUR_INGEST_TOKEN` |
 | Content capture | Off |
 
-Save and start a **new** Cowork session. If you already use an organization telemetry collector, have your administrator fan out sanitized logs to both destinations before changing the existing endpoint. The Worker receives OTLP logs at `POST /v1/logs`.
+Save and start a **new** session from the Claude interface you normally use. In unified Claude, that can be the usual chat box. The tracker lists sessions that send usage events, including eligible chats that Claude moves into a cloud session. Check the monitor for an event from your test session before assuming the rest of your conversations are covered.
+
+If you already use an organization telemetry collector, have your administrator fan out sanitized logs to both destinations before changing the existing endpoint. The Worker receives OTLP logs at `POST /v1/logs`.
 
 [Claude Cowork monitoring and collector requirements](https://claude.com/docs/cowork/monitoring)
 
@@ -96,7 +98,7 @@ The dashboard and collector work without email. To use the existing Hostinger Ma
 
 - The collector retains session and prompt IDs, timestamps, model and tool names, token counts, and estimated costs. It drops user email fields, prompt and response bodies, tool inputs, and file path fields. A manually added thread title can still be sensitive.
 - The database has no automatic retention policy. Manage retention and access for your deployment. Explicit imports are kept until you remove them from D1.
-- If `/health` works but events are missing, check the Worker token and protocol, confirm that fresh sessions use the intended telemetry settings, and make sure the Worker has a public HTTPS hostname for cloud Cowork.
+- If `/health` works but events are missing, check the Worker token and protocol, confirm that fresh sessions use the intended telemetry settings, and make sure the Worker has a public HTTPS hostname for Claude cloud sessions.
 - If you see events without costs, inspect the unpriced counter. If a title is missing, add a verified session mapping. The Worker stores the name only after you add it or import a matching ID.
 
 ## Development
