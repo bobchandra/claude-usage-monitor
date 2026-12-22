@@ -1,0 +1,7 @@
+node_modules/
+.cf/
+.wrangler/
+.dev.vars*
+.env*
+monitor-secrets.json
+*.sqlite*
