@@ -74,3 +74,5 @@ same sequence without claiming you ran it.
 Open the dashboard, enter the conversation name and time range, and select **Apply**. You’ll see its estimated cost, how many requests Claude made, and a breakdown by model and prompt. If a conversation first appears as a session ID, use **Map a conversation title** to give it a name. The dashboard remembers it for future searches.
 
 The code is available under the [MIT license](LICENSE). This version runs in your own Cloudflare account.
+
+Built by [Bob Chandra](https://bobchandra.com). [Why I built it and how it works](https://bobchandra.com/claude-usage-monitor/).
