@@ -7,7 +7,7 @@ Follow these steps if you prefer to deploy the tracker yourself or need the exac
 You need a Cloudflare account and Node.js 22.18 or later. Clone this repository, open its directory, and install the Cloudflare CLI locally.
 
 ```sh
-npm install --no-save --package-lock=false cf
+npm install -D --package-lock=false cf wrangler
 npx cf auth login
 npx cf d1 create --name claude-usage-monitor
 ```
